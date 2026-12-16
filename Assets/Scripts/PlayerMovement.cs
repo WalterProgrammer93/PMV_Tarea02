@@ -26,21 +26,22 @@ public class PlayerMovement : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         Mover();
         ComprobarAudio();
     }
 
     void Mover() {
+
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
 
-        Vector3 direccion = new Vector3(h, 0, v) * megaForce;
-        bool estaMoviendose = direccio.magnitude > 0.1f;
+        Vector3 direccion = new Vector3(h, 0, v);
+        bool estaMoviendose = direccion.magnitude > 0.1f;
 
         if (estaMoviendose) {
-            transform.Translate(direccion * moveSpeed * Time.deltaTime, Space.World);
+            transform.Translate(direccion * maxSpeed * Time.deltaTime, Space.World);
             temporizador += Time.deltaTime;
             
             if (temporizador >= intervaloPasos) {
@@ -52,8 +53,7 @@ public class PlayerMovement : MonoBehaviour
         } else {
             temporizador = intervaloPasos;
         }
-		rb.AddForce(force, ForceMode.Force);
-        
+		rb.AddForce(direccion, ForceMode.Force);
     }
 
     void ComprobarAudio() {

@@ -9,3 +9,8 @@
 *.csproj
 *.sln
 *.user
+*.pidb
+*.booproj
+*.svd
+.vscode/
+.idea/
